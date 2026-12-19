@@ -57,10 +57,8 @@ static void SdefAddNonStandardChildWarning(NSMutableArray *messages, NSObject<Sd
 - (void)validate:(NSMutableArray *)messages forVersion:(SdefVersion)vers {
   if ([[self synonyms] count] > 0)
     SdefAddNonStandardChildWarning(messages, self, @"synonym", @"parameter");
-  if ([[self xrefs] count] > 0)
+  if (vers >= kSdefLeopardVersion && [[self xrefs] count] > 0)
     SdefAddNonStandardChildWarning(messages, self, @"xref", @"parameter");
-  if ([self documentation])
-    SdefAddNonStandardChildWarning(messages, self, @"documentation", @"parameter");
   if ([self accessGroup])
     SdefAddNonStandardChildWarning(messages, self, @"access-group", @"parameter");
   [super validate:messages forVersion:vers];
@@ -83,10 +81,8 @@ static void SdefAddNonStandardChildWarning(NSMutableArray *messages, NSObject<Sd
     SdefAddNonStandardChildWarning(messages, self, @"access-group", @"direct-parameter");
   if ([[self synonyms] count] > 0)
     SdefAddNonStandardChildWarning(messages, self, @"synonym", @"direct-parameter");
-  if ([[self xrefs] count] > 0)
+  if (vers >= kSdefLeopardVersion && [[self xrefs] count] > 0)
     SdefAddNonStandardChildWarning(messages, self, @"xref", @"direct-parameter");
-  if ([self documentation])
-    SdefAddNonStandardChildWarning(messages, self, @"documentation", @"direct-parameter");
   [super validate:messages forVersion:vers];
 }
 
