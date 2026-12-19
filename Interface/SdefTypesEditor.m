@@ -13,6 +13,26 @@
 @implementation SdefTypesEditor
 
 #pragma mark -
+- (void)awakeFromNib {
+  NSString *addTypeLabel = NSLocalizedString(@"Add type", @"Button that adds a type to the list");
+  NSString *removeTypeLabel = NSLocalizedString(@"Remove type", @"Button that removes the selected type");
+  NSImageSymbolConfiguration *symbolConfiguration = [NSImageSymbolConfiguration configurationWithPointSize:14
+                                                                                                      weight:NSFontWeightMedium];
+  NSImage *addImage = [NSImage imageWithSystemSymbolName:@"plus" accessibilityDescription:addTypeLabel];
+  NSImage *removeImage = [NSImage imageWithSystemSymbolName:@"minus" accessibilityDescription:removeTypeLabel];
+
+  [addTypeButton setImage:[addImage imageWithSymbolConfiguration:symbolConfiguration]];
+  [removeTypeButton setImage:[removeImage imageWithSymbolConfiguration:symbolConfiguration]];
+  [addTypeButton setAlternateImage:nil];
+  [removeTypeButton setAlternateImage:nil];
+  [addTypeButton setBezelStyle:NSBezelStyleAccessoryBarAction];
+  [removeTypeButton setBezelStyle:NSBezelStyleAccessoryBarAction];
+  [addTypeButton setAccessibilityLabel:addTypeLabel];
+  [removeTypeButton setAccessibilityLabel:removeTypeLabel];
+  [addTypeButton setToolTip:addTypeLabel];
+  [removeTypeButton setToolTip:removeTypeLabel];
+}
+
 - (IBAction)close:(id)sender {
   [sd_object willChangeValueForKey:@"type"];
   [sd_object didChangeValueForKey:@"type"];

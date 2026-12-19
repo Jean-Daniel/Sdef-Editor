@@ -166,7 +166,7 @@
   if (!color) {
     color = [NSColor colorWithCalibratedRed:.5 green:.5 blue:.75 alpha:1];
   }
-  return ([value respondsToSelector:@selector(hasCustomType)] && [value hasCustomType]) ? color : [NSColor blackColor];
+  return ([value respondsToSelector:@selector(hasCustomType)] && [value hasCustomType]) ? color : [NSColor controlTextColor];
 }
 
 /* Returns access value */

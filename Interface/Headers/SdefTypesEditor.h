@@ -12,6 +12,8 @@
 
 @class SdefTypedObject;
 @interface SdefTypesEditor : WBWindowController {
+  IBOutlet NSButton *addTypeButton;
+  IBOutlet NSButton *removeTypeButton;
   NSView *sd_field;
   NSArray *sd_types;
   SdefTypedObject *sd_object;

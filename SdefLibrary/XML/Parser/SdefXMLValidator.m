@@ -130,15 +130,15 @@ SdefXMLElement *_ELEMENT(Class cls, NSString *name, ...) {
     sValidators[@"event"] = cmd;
     
     /* direct-parameter */
-    [ELEMENT(@"direct-parameter", SdefXMLElement, @"type", nil)
+    [ELEMENT(@"direct-parameter", SdefXMLElement, @"type", @"access-group", nil)
      ATTLIST:@"type", @"optional", @"requires-access", @"description", nil];
     
     /* result */
     [ELEMENT(@"result", SdefXMLElement, @"type", nil)
-     ATTLIST:@"type", @"description", nil];
+     ATTLIST:@"type", @"description", @"optional", nil];
     
     /* parameter (+synonym, +documentation) */
-    [ELEMENT(@"parameter", SdefXMLElement, @"cocoa", @"type", @"synonym", @"documentation", nil) // @"synonym" is not in the DTD, but sdef(5) says parameter is a terminology element ?
+    [ELEMENT(@"parameter", SdefXMLElement, @"cocoa", @"access-group", @"type", @"synonym", @"documentation", nil) // @"synonym" is not in the DTD, but sdef(5) says parameter is a terminology element ?
      ATTLIST:@"name", @"code", @"hidden", @"type", @"optional", @"requires-access", @"description", nil];
     
     /* class (custom) */

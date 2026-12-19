@@ -32,6 +32,14 @@
   
   /* should be a simple type */
   if (_type) {
+    if ([self isExtension]) {
+      [messages addObject:[SdefValidatorItem warningItemWithNode:self
+                                                         message:NSLocalizedString(@"The <type> child is not permitted inside <class-extension> by Apple's SDEF DTD.", @"SDEF validation warning for a non-standard class-extension child")]];
+    } else {
+      [messages addObject:[SdefValidatorItem warningItemWithNode:self
+                                                         message:NSLocalizedString(@"Apple's SDEF DTD describes <type> under <class> as an unofficial Cocoa Scripting compatibility extension.", @"SDEF validation warning for an unofficial class extension")]];
+    }
+
     if ([_type rangeOfString:@"list of "].location != NSNotFound ||
         [_type rangeOfString:@"|"].location != NSNotFound) {
       [messages addObject:[self invalidValue:_type forAttribute:@"type"]];

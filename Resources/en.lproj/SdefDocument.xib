@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="14313.18" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25507" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="14313.18"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25507"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -19,34 +19,33 @@
         <window title="Window" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="5" userLabel="Window">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" topStrut="YES"/>
-            <rect key="contentRect" x="146" y="357" width="645" height="436"/>
-            <rect key="screenRect" x="0.0" y="0.0" width="1440" height="878"/>
+            <rect key="contentRect" x="146" y="357" width="766" height="504"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="2560" height="1410"/>
             <value key="minSize" type="size" width="500" height="430"/>
             <view key="contentView" id="6">
-                <rect key="frame" x="0.0" y="0.0" width="645" height="436"/>
+                <rect key="frame" x="0.0" y="0.0" width="766" height="504"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <splitView vertical="YES" id="70" customClass="WBSplitView">
-                        <rect key="frame" x="0.0" y="0.0" width="645" height="437"/>
+                    <splitView fixedFrame="YES" vertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="70" customClass="WBSplitView">
+                        <rect key="frame" x="0.0" y="0.0" width="766" height="505"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <scrollView autohidesScrollers="YES" horizontalLineScroll="18" horizontalPageScroll="10" verticalLineScroll="18" verticalPageScroll="10" usesPredominantAxisScrolling="NO" id="21">
-                                <rect key="frame" x="0.0" y="0.0" width="163" height="437"/>
+                            <scrollView fixedFrame="YES" borderType="none" autohidesScrollers="YES" horizontalLineScroll="18" horizontalPageScroll="10" verticalLineScroll="18" verticalPageScroll="10" usesPredominantAxisScrolling="NO" id="21">
+                                <rect key="frame" x="0.0" y="0.0" width="200" height="505"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <clipView key="contentView" id="bpx-uO-AeJ">
-                                    <rect key="frame" x="1" y="0.0" width="161" height="436"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="200" height="505"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <outlineView focusRingType="none" verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="firstColumnOnly" alternatingRowBackgroundColors="YES" columnReordering="NO" multipleSelection="NO" emptySelection="NO" autosaveColumns="NO" rowHeight="16" headerView="86" indentationPerLevel="16" autoresizesOutlineColumn="YES" outlineTableColumn="23" id="22" customClass="WBOutlineView">
-                                            <rect key="frame" x="0.0" y="0.0" width="161" height="411"/>
-                                            <autoresizingMask key="autoresizingMask"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="200" height="480"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <size key="intercellSpacing" width="3" height="2"/>
                                             <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
-                                                <tableColumn identifier="_item" editable="NO" width="157.7808" minWidth="39.780760000000001" maxWidth="1000" id="23">
+                                                <tableColumn identifier="_item" editable="NO" width="168" minWidth="39.780760000000001" maxWidth="1000" id="23">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Suites">
-                                                        <font key="font" metaFont="smallSystem"/>
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                         <color key="backgroundColor" white="0.33333299" alpha="1" colorSpace="calibratedWhite"/>
                                                     </tableHeaderCell>
@@ -67,38 +66,38 @@
                                     </subviews>
                                 </clipView>
                                 <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" controlSize="small" horizontal="YES" id="85">
-                                    <rect key="frame" x="1" y="-22" width="150" height="11"/>
+                                    <rect key="frame" x="0.0" y="490" width="195" height="15"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </scroller>
                                 <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" controlSize="small" horizontal="NO" id="84">
-                                    <rect key="frame" x="-22" y="17" width="11" height="408"/>
+                                    <rect key="frame" x="-14" y="26" width="15" height="0.0"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </scroller>
-                                <tableHeaderView key="headerView" id="86">
-                                    <rect key="frame" x="0.0" y="0.0" width="161" height="25"/>
+                                <tableHeaderView key="headerView" wantsLayer="YES" id="86">
+                                    <rect key="frame" x="0.0" y="0.0" width="200" height="25"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </tableHeaderView>
                             </scrollView>
-                            <tabView drawsBackground="NO" controlSize="mini" type="noTabsNoBorder" id="32">
-                                <rect key="frame" x="172" y="0.0" width="473" height="437"/>
+                            <tabView fixedFrame="YES" drawsBackground="NO" controlSize="mini" type="noTabsNoBorder" id="32">
+                                <rect key="frame" x="209" y="0.0" width="557" height="505"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <font key="font" metaFont="miniSystem"/>
                                 <tabViewItems>
                                     <tabViewItem label="Dico" identifier="Dico" id="66">
                                         <view key="view" id="67">
-                                            <rect key="frame" x="0.0" y="0.0" width="473" height="437"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="563" height="505"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         </view>
                                     </tabViewItem>
                                     <tabViewItem label="Suite" identifier="Suit" id="58">
                                         <view key="view" id="59">
-                                            <rect key="frame" x="0.0" y="0.0" width="473" height="437"/>
-                                            <autoresizingMask key="autoresizingMask"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="563" height="505"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         </view>
                                     </tabViewItem>
                                     <tabViewItem label="Class" identifier="Clas" id="60">
                                         <view key="view" id="61">
-                                            <rect key="frame" x="0.0" y="0.0" width="473" height="437"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="557" height="505"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         </view>
                                     </tabViewItem>
@@ -142,6 +141,7 @@
             <connections>
                 <outlet property="delegate" destination="-2" id="17"/>
             </connections>
+            <point key="canvasLocation" x="424" y="62"/>
         </window>
         <menu title="Menu" id="75" userLabel="ContextMenu">
             <items>
@@ -151,6 +151,7 @@
                     </connections>
                 </menuItem>
             </items>
+            <point key="canvasLocation" x="-91" y="-18"/>
         </menu>
     </objects>
 </document>

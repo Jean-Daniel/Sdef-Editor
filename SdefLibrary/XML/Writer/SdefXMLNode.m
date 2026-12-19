@@ -42,9 +42,9 @@
 
 #pragma mark -
 - (BOOL)isEmpty {
-  if (_empty)
-    return YES;
-  return ![self hasChildren] && ![self content] && 0 == [sd_postmetas count];
+  if ([self hasChildren] || [self content])
+    return NO;
+  return _empty || [sd_postmetas count] == 0;
 }
 
 - (NSUInteger)attributeCount {

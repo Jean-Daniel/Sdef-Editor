@@ -52,14 +52,32 @@ const OSType kCocoaSuiteDefinitionHFSType = 'ScSu';
 }
 @end
 
+static void SdefApplyAdaptiveAppearanceToView(NSView *view) {
+  if ([view isKindOfClass:[NSScrollView class]]) {
+    NSScrollView *scrollView = (NSScrollView *)view;
+    [scrollView setDrawsBackground:YES];
+    [scrollView setBackgroundColor:[NSColor controlBackgroundColor]];
+  }
+  if ([view isKindOfClass:[NSTableView class]]) {
+    NSTableView *tableView = (NSTableView *)view;
+    [tableView setBackgroundColor:[NSColor controlBackgroundColor]];
+    [tableView setUsesAlternatingRowBackgroundColors:NO];
+  }
+  if ([view isKindOfClass:[NSTextView class]]) {
+    NSTextView *textView = (NSTextView *)view;
+    [textView setDrawsBackground:YES];
+    [textView setBackgroundColor:[NSColor textBackgroundColor]];
+  }
+  for (NSView *subview in [view subviews]) {
+    SdefApplyAdaptiveAppearanceToView(subview);
+  }
+}
+
 @implementation SdefEditor
 
 - (id)init {
   if (self = [super init]) {
-		/* Assume we are using Xcode 2.5 or later */
-//    NSString *sdp = @"/Developer/usr/bin/sdp";
-//		NSString *rez = @"/Developer/usr/bin/Rez";
-    /* Initialize custom controller */
+		    /* Initialize custom controller */
     SdefDocumentController *ctrl = [[SdefDocumentController alloc] init];
     if ([ctrl respondsToSelector:@selector(setAutosavingDelay:)]) {
       [ctrl setAutosavingDelay:60];
@@ -68,8 +86,6 @@ const OSType kCocoaSuiteDefinitionHFSType = 'ScSu';
     [[NSUserDefaults standardUserDefaults] registerDefaults:@{
      @"SdefOpenAtStartup" : @(YES),
      @"SdefAutoSelectItem" : @(YES),
-//      sdp, @"SdefSdpToolPath",
-//      rez, @"SdefRezToolPath",
      }];
     [NSApp setDelegate:self];
 #if defined (DEBUG)
@@ -92,6 +108,10 @@ const OSType kCocoaSuiteDefinitionHFSType = 'ScSu';
 }
 
 - (void)awakeFromNib {
+  [[NSNotificationCenter defaultCenter] addObserver:self
+                                           selector:@selector(windowDidBecomeKey:)
+                                               name:NSWindowDidBecomeKeyNotification
+                                             object:nil];
   if ([[NSUserDefaults standardUserDefaults] boolForKey:@"SdefDebugMenu"])
     [self createDebugMenu];
 #if __LP64__
@@ -114,6 +134,11 @@ const OSType kCocoaSuiteDefinitionHFSType = 'ScSu';
     [[NSUserDefaults standardUserDefaults] setInteger:kSdefEditorCurrentVersion forKey:@"SdefEditorVersion"];
     [self showWelcome];
   }
+}
+
+- (void)windowDidBecomeKey:(NSNotification *)notification {
+  NSWindow *window = [notification object];
+  SdefApplyAdaptiveAppearanceToView([window contentView]);
 }
 
 - (IBAction)openInspector:(id)sender {

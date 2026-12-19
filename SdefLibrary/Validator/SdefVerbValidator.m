@@ -11,6 +11,11 @@
 #import "SdefVerb.h"
 #import "SdefArguments.h"
 
+static void SdefAddNonStandardChildWarning(NSMutableArray *messages, NSObject<SdefObject> *node, NSString *childElement, NSString *parentElement) {
+  [messages addObject:[SdefValidatorItem warningItemWithNode:node
+                                                     message:NSLocalizedString(@"The <%@> child is not permitted inside <%@> by Apple's SDEF DTD.", @"SDEF validation warning for a child excluded by Apple's DTD"), childElement, parentElement]];
+}
+
 @implementation SdefVerb (SdefValidator)
 
 - (void)validate:(NSMutableArray *)messages forVersion:(SdefVersion)vers {
@@ -49,6 +54,16 @@
 - (BOOL)validateType { return YES; }
 - (BOOL)validateCode { return YES; }
 
+- (void)validate:(NSMutableArray *)messages forVersion:(SdefVersion)vers {
+  if ([[self synonyms] count] > 0)
+    SdefAddNonStandardChildWarning(messages, self, @"synonym", @"parameter");
+  if (vers >= kSdefLeopardVersion && [[self xrefs] count] > 0)
+    SdefAddNonStandardChildWarning(messages, self, @"xref", @"parameter");
+  if ([self accessGroup])
+    SdefAddNonStandardChildWarning(messages, self, @"access-group", @"parameter");
+  [super validate:messages forVersion:vers];
+}
+
 /* bugs: cocoa->key required */
 
 @end
@@ -59,6 +74,18 @@
 /* type optional but must be valid if exists */
 - (BOOL)validateType { return [self type] != nil; }
 
+- (void)validate:(NSMutableArray *)messages forVersion:(SdefVersion)vers {
+  if ([self impl])
+    SdefAddNonStandardChildWarning(messages, self, @"implementation", @"direct-parameter");
+  if ([self accessGroup])
+    SdefAddNonStandardChildWarning(messages, self, @"access-group", @"direct-parameter");
+  if ([[self synonyms] count] > 0)
+    SdefAddNonStandardChildWarning(messages, self, @"synonym", @"direct-parameter");
+  if (vers >= kSdefLeopardVersion && [[self xrefs] count] > 0)
+    SdefAddNonStandardChildWarning(messages, self, @"xref", @"direct-parameter");
+  [super validate:messages forVersion:vers];
+}
+
 @end
 
 #pragma mark -
@@ -66,5 +93,13 @@
 
 /* type optional but must be valid if exists */
 - (BOOL)validateType { return [self type] != nil; }
+
+- (void)validate:(NSMutableArray *)messages forVersion:(SdefVersion)vers {
+  if ([self hasType] && [self isOptional]) {
+    [messages addObject:[SdefValidatorItem warningItemWithNode:self
+                                                       message:NSLocalizedString(@"The 'optional' attribute on <result> is not permitted by Apple's SDEF DTD.", @"SDEF validation warning for a non-standard result attribute")]];
+  }
+  [super validate:messages forVersion:vers];
+}
 
 @end

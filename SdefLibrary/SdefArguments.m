@@ -48,6 +48,7 @@
 - (void)sdefInit {
   [super sdefInit];
   [self setIsLeaf:YES];
+  sd_soFlags.hasAccessGroup = 1;
 }
 
 #pragma mark -
@@ -111,6 +112,7 @@
 - (void)sdefInit {
   [super sdefInit];
   [self setIsLeaf:YES];
+  sd_soFlags.hasAccessGroup = 1;
 }
 
 #pragma mark -
@@ -169,6 +171,18 @@
 - (void)sdefInit {
   [super sdefInit];
   [self setIsLeaf:YES];
+}
+
+- (BOOL)isOptional {
+  return sd_soFlags.optional;
+}
+
+- (void)setOptional:(BOOL)optional {
+  optional = optional ? 1 : 0;
+  if (sd_soFlags.optional != optional) {
+    [[[[self document] undoManager] prepareWithInvocationTarget:self] setOptional:sd_soFlags.optional];
+    sd_soFlags.optional = optional;
+  }
 }
 
 @end
