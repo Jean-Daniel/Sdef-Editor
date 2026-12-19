@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="14313.18" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25507" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="14313.18"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25507"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -24,13 +24,13 @@
             <windowStyleMask key="styleMask" titled="YES" closable="YES" utility="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="461" y="587" width="286" height="239"/>
-            <rect key="screenRect" x="0.0" y="0.0" width="1680" height="1028"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="2560" height="1410"/>
             <value key="minSize" type="size" width="286" height="26"/>
             <view key="contentView" id="5">
                 <rect key="frame" x="0.0" y="0.0" width="286" height="239"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <button verticalHuggingPriority="750" id="8">
+                    <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8">
                         <rect key="frame" x="196" y="5" width="83" height="28"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                         <buttonCell key="cell" type="push" title="Export…" bezelStyle="rounded" alignment="center" controlSize="small" borderStyle="border" inset="2" id="278">
@@ -45,8 +45,8 @@ DQ
                             <outlet property="nextKeyView" destination="66" id="314"/>
                         </connections>
                     </button>
-                    <button verticalHuggingPriority="750" id="9">
-                        <rect key="frame" x="125" y="5" width="73" height="28"/>
+                    <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9">
+                        <rect key="frame" x="118" y="5" width="73" height="28"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                         <buttonCell key="cell" type="push" title="Cancel" bezelStyle="rounded" alignment="center" controlSize="small" borderStyle="border" inset="2" id="279">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -60,7 +60,7 @@ Gw
                             <outlet property="nextKeyView" destination="8" id="313"/>
                         </connections>
                     </button>
-                    <popUpButton verticalHuggingPriority="750" id="66">
+                    <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="66">
                         <rect key="frame" x="69" y="206" width="208" height="22"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                         <popUpButtonCell key="cell" type="push" title="Import Template…" bezelStyle="rounded" alignment="left" controlSize="small" lineBreakMode="clipping" state="on" borderStyle="borderAndBezel" tag="-1" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="86" id="280">
@@ -80,7 +80,7 @@ Gw
                             <outlet property="nextKeyView" destination="302" id="322"/>
                         </connections>
                     </popUpButton>
-                    <textField verticalHuggingPriority="750" id="69">
+                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="69">
                         <rect key="frame" x="9" y="211" width="58" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <textFieldCell key="cell" controlSize="small" sendsActionOnEndEditing="YES" alignment="left" title="Template:" id="281">
@@ -89,18 +89,18 @@ Gw
                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
-                    <box verticalHuggingPriority="750" boxType="separator" id="84">
+                    <box verticalHuggingPriority="750" fixedFrame="YES" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="84">
                         <rect key="frame" x="0.0" y="199" width="286" height="5"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                     </box>
-                    <scrollView borderType="none" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" hasVerticalScroller="NO" usesPredominantAxisScrolling="NO" id="306">
+                    <scrollView fixedFrame="YES" borderType="none" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" hasVerticalScroller="NO" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="306">
                         <rect key="frame" x="0.0" y="38" width="286" height="163"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <clipView key="contentView" id="Uco-B8-Sox">
                             <rect key="frame" x="0.0" y="0.0" width="286" height="163"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
-                                <customView id="302" customClass="WBCollapseView">
+                                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="302" customClass="WBCollapseView">
                                     <rect key="frame" x="0.0" y="-4" width="286" height="167"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                     <connections>
@@ -127,6 +127,7 @@ Gw
             <connections>
                 <outlet property="initialFirstResponder" destination="66" id="310"/>
             </connections>
+            <point key="canvasLocation" x="139" y="147"/>
         </window>
         <objectController objectClassName="SdtplGenerator" id="78" userLabel="Generator">
             <declaredKeys>
@@ -155,6 +156,7 @@ Gw
                 <string>template.indexToc</string>
                 <string>template.information</string>
             </declaredKeys>
+            <classReference key="objectClass" className="SdtplGenerator"/>
             <connections>
                 <outlet property="content" destination="206" id="207"/>
             </connections>
@@ -173,7 +175,7 @@ Gw
             <rect key="frame" x="0.0" y="0.0" width="196" height="93"/>
             <autoresizingMask key="autoresizingMask"/>
             <subviews>
-                <button id="253">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="253">
                     <rect key="frame" x="25" y="73" width="133" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="In Index File" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="286">
@@ -185,7 +187,7 @@ Gw
                         <binding destination="78" name="enabled" keyPath="selection.template.indexToc" id="261"/>
                     </connections>
                 </button>
-                <button id="252">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="252">
                     <rect key="frame" x="25" y="33" width="133" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="In External File" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="285">
@@ -209,7 +211,7 @@ Gw
                         </binding>
                     </connections>
                 </button>
-                <button id="251">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="251">
                     <rect key="frame" x="25" y="53" width="133" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="In Dictionary File" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="284">
@@ -221,7 +223,7 @@ Gw
                         <binding destination="78" name="enabled" keyPath="selection.template.dictionaryToc" id="260"/>
                     </connections>
                 </button>
-                <textField verticalHuggingPriority="750" id="145">
+                <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="145">
                     <rect key="frame" x="25" y="10" width="26" height="14"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" sendsActionOnEndEditing="YES" alignment="left" title="File:" id="283">
@@ -230,7 +232,7 @@ Gw
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <textField verticalHuggingPriority="750" id="144">
+                <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="144">
                     <rect key="frame" x="56" y="8" width="128" height="19"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" alignment="left" drawsBackground="YES" id="282">
@@ -253,7 +255,7 @@ Gw
             <rect key="frame" x="0.0" y="0.0" width="199" height="101"/>
             <autoresizingMask key="autoresizingMask"/>
             <subviews>
-                <textField verticalHuggingPriority="750" id="166">
+                <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="166">
                     <rect key="frame" x="63" y="8" width="128" height="19"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" alignment="left" drawsBackground="YES" id="293">
@@ -278,7 +280,7 @@ Gw
                         <binding destination="78" name="enabled" keyPath="selection.template.html" id="223"/>
                     </connections>
                 </textField>
-                <textField verticalHuggingPriority="750" id="160">
+                <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="160">
                     <rect key="frame" x="25" y="10" width="34" height="14"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" controlSize="small" sendsActionOnEndEditing="YES" alignment="right" title="CSS:" id="292">
@@ -287,7 +289,7 @@ Gw
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <popUpButton verticalHuggingPriority="750" id="155">
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="155">
                     <rect key="frame" x="60" y="56" width="134" height="22"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <popUpButtonCell key="cell" type="push" title="Blue Ray" bezelStyle="rounded" alignment="left" controlSize="small" lineBreakMode="clipping" state="on" borderStyle="borderAndBezel" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="156" id="291">
@@ -313,7 +315,7 @@ Gw
                         <binding destination="78" name="selectedObject" keyPath="selection.template.selectedStyle" previousBinding="172" id="247"/>
                     </connections>
                 </popUpButton>
-                <textField verticalHuggingPriority="750" id="154">
+                <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="154">
                     <rect key="frame" x="25" y="61" width="33" height="14"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" controlSize="small" sendsActionOnEndEditing="YES" alignment="right" title="Style:" id="290">
@@ -322,7 +324,7 @@ Gw
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <popUpButton verticalHuggingPriority="750" id="153">
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="153">
                     <rect key="frame" x="60" y="31" width="134" height="22"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <popUpButtonCell key="cell" type="push" title="None" bezelStyle="rounded" alignment="left" controlSize="small" lineBreakMode="clipping" state="on" borderStyle="borderAndBezel" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="157" id="289">
@@ -341,7 +343,7 @@ Gw
                         <binding destination="78" name="enabled" keyPath="selection.template.html" id="222"/>
                     </connections>
                 </popUpButton>
-                <textField verticalHuggingPriority="750" id="149">
+                <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="149">
                     <rect key="frame" x="25" y="36" width="34" height="14"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" controlSize="small" sendsActionOnEndEditing="YES" alignment="right" title="Type:" id="288">
@@ -350,7 +352,7 @@ Gw
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <button id="147">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="147">
                     <rect key="frame" x="25" y="82" width="86" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Create links" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="287">
@@ -368,7 +370,7 @@ Gw
             <rect key="frame" x="0.0" y="0.0" width="235" height="114"/>
             <autoresizingMask key="autoresizingMask"/>
             <subviews>
-                <button id="225">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="225">
                     <rect key="frame" x="25" y="59" width="105" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Add Subclasses" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="299">
@@ -380,7 +382,7 @@ Gw
                         <outlet property="nextKeyView" destination="203" id="318"/>
                     </connections>
                 </button>
-                <button id="205">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="205">
                     <rect key="frame" x="25" y="5" width="199" height="18"/>
                     <autoresizingMask key="autoresizingMask"/>
                     <buttonCell key="cell" type="check" title="Group &quot;Events&quot; with &quot;Commands&quot;" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" state="on" inset="2" id="298">
@@ -396,7 +398,7 @@ Gw
                         </binding>
                     </connections>
                 </button>
-                <button id="204">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="204">
                     <rect key="frame" x="25" y="23" width="103" height="18"/>
                     <autoresizingMask key="autoresizingMask"/>
                     <buttonCell key="cell" type="check" title="Ignore &quot;Events&quot;" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="297">
@@ -408,7 +410,7 @@ Gw
                         <outlet property="nextKeyView" destination="205" id="320"/>
                     </connections>
                 </button>
-                <button id="203">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="203">
                     <rect key="frame" x="25" y="41" width="140" height="18"/>
                     <autoresizingMask key="autoresizingMask"/>
                     <buttonCell key="cell" type="check" title="Ignore &quot;Responds-To&quot;" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" state="on" inset="2" id="296">
@@ -420,7 +422,7 @@ Gw
                         <outlet property="nextKeyView" destination="204" id="319"/>
                     </connections>
                 </button>
-                <button id="194">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="194">
                     <rect key="frame" x="25" y="95" width="79" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Sort Suites" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="295">
@@ -432,7 +434,7 @@ Gw
                         <outlet property="nextKeyView" destination="193" id="316"/>
                     </connections>
                 </button>
-                <button id="193">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="193">
                     <rect key="frame" x="25" y="77" width="83" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Sort Others" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" state="on" inset="2" id="294">
@@ -454,7 +456,7 @@ Gw
             <rect key="frame" x="0.0" y="0.0" width="241" height="110"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <scrollView autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" id="270">
+                <scrollView fixedFrame="YES" autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="270">
                     <rect key="frame" x="12" y="8" width="217" height="98"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <clipView key="contentView" id="n7f-Kb-sCV">

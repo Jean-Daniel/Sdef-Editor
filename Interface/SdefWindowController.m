@@ -12,6 +12,7 @@
 #import <WonderBox/WBFunctions.h>
 #import <WonderBox/WBSplitView.h>
 #import <WonderBox/WBOutlineViewController.h>
+#import <WonderBox/WBImageAndTextCell.h>
 
 #import "SdefVerb.h"
 #import "SdefClass.h"
@@ -186,9 +187,14 @@ static inline BOOL SdefEditorExistsForItem(SdefObject *item) {
 
 #pragma mark -
 - (void)awakeFromNib {
-  [uiSplitview setGray:YES];
+  [uiSplitview setGray:NO];
   [uiSplitview setBorders:kWBBorderRight];
-  [uiSplitview setDividerThickness:6];
+  [uiSplitview setDividerThickness:1];
+  [outline setStyle:NSTableViewStyleSourceList];
+  [outline setBackgroundColor:[NSColor controlBackgroundColor]];
+  [outline setUsesAlternatingRowBackgroundColors:NO];
+  WBImageAndTextCell *cell = (WBImageAndTextCell *)[[outline outlineTableColumn] dataCell];
+  [cell setCentersVertically:YES];
   
   if (!sd_tree && outline) {
     sd_tree = [[SdefDictionaryTree alloc] initWithOutlineView:outline];
@@ -249,7 +255,7 @@ static inline BOOL SdefEditorExistsForItem(SdefObject *item) {
      if (item.editable) {
        [cell setTextColor:[NSColor controlTextColor]];
      } else if ([outlineView rowForItem:item] == [outlineView selectedRow]) {
-       [cell setTextColor:([[self window] firstResponder] == outlineView) ? [NSColor selectedControlTextColor] : [NSColor blackColor]];
+       [cell setTextColor:([[self window] firstResponder] == outlineView) ? [NSColor selectedControlTextColor] : [NSColor controlTextColor]];
      } else {
        [cell setTextColor:[NSColor disabledControlTextColor]];
      }

@@ -24,7 +24,11 @@
     if (_direct) {
       childNode = [_direct xmlNodeForVersion:version];
       if (childNode) {
-        [node insertChild:childNode atIndex:idx];
+        if ([node count] == 0) {
+          [node appendChild:childNode];
+        } else {
+          [node insertChild:childNode atIndex:idx];
+        }
       }
     }
     
@@ -152,6 +156,9 @@
   SdefXMLNode *node = nil;
   if ([self hasType] && (node = [super xmlNodeForVersion:version])) {
     [node removeAttributeForKey:@"name"];
+    if ([self isOptional]) {
+      [node setAttribute:version >= kSdefTigerVersion ? @"yes" : @"optional" forKey:@"optional"];
+    }
     [node setEmpty:YES];
   }
   return node;
@@ -161,6 +168,13 @@
   return @"result";
 }
 
-@end
+- (void)setXMLAttributes:(NSDictionary *)attrs {
+  [super setXMLAttributes:attrs];
+  NSString *optional = [attrs objectForKey:@"optional"];
+  if (optional && ![optional isEqualToString:@"no"]) {
+    [self setOptional:YES];
+  }
+}
 
+@end
 

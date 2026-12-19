@@ -1,6 +1,8 @@
 
 #include "../hadron/xcconfigs/os/catalina.xcconfig"
 
+MACOSX_DEPLOYMENT_TARGET = 12.0
+
 // team.xcconfig contains a single DEVELOPMENT_TEAM entry
 #include "team.xcconfig"
 

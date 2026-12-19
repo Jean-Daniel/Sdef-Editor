@@ -34,4 +34,6 @@
 
 }
 
+@property(nonatomic, getter = isOptional) BOOL optional;
+
 @end

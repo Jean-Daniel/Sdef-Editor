@@ -224,7 +224,7 @@ static NSString *SystemMajorVersion(void) {
     if (rezTool) {
       [rez setLaunchPath:rezTool];
     } else {
-      [rez setLaunchPath:@"xcrun"];
+      [rez setLaunchPath:@"/usr/bin/xcrun"];
       [args addObject:@"Rez"];
     }
     [args addObjectsFromArray:@[resource, @"-o", dest, @"-useDF"]];

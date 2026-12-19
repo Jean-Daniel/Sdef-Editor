@@ -32,6 +32,10 @@
   
   /* should be a simple type */
   if (_type) {
+    NSString *elementName = [self isExtension] ? @"class-extension" : @"class";
+    [messages addObject:[SdefValidatorItem warningItemWithNode:self
+                                                       message:NSLocalizedString(@"The <type> child is not permitted inside <%@> by Apple's SDEF DTD.", @"SDEF validation warning for a non-standard class child"), elementName]];
+
     if ([_type rangeOfString:@"list of "].location != NSNotFound ||
         [_type rangeOfString:@"|"].location != NSNotFound) {
       [messages addObject:[self invalidValue:_type forAttribute:@"type"]];

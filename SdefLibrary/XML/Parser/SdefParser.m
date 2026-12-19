@@ -48,6 +48,51 @@ void _SdefSetIncludeNamespace(xmlNodePtr a_node, xmlNsPtr ns) {
   }
 }
 
+static xmlNodePtr _SdefNextElement(xmlNodePtr node) {
+  for (node = node ? node->next : NULL; node; node = node->next) {
+    if (node->type == XML_ELEMENT_NODE)
+      return node;
+    if (node->type != XML_TEXT_NODE || !xmlIsBlankNode(node))
+      return NULL;
+  }
+  return NULL;
+}
+
+/* Recover the sibling layout written by older versions of the XML generator. */
+static NSUInteger _SdefRecoverOrphanedParameters(xmlNodePtr root) {
+  NSUInteger recovered = 0;
+  for (xmlNodePtr suite = root ? root->children : NULL; suite; suite = suite->next) {
+    if (suite->type != XML_ELEMENT_NODE || !xmlStrEqual(suite->name, BAD_CAST "suite"))
+      continue;
+    for (xmlNodePtr verb = suite->children; verb; verb = verb->next) {
+      if (verb->type != XML_ELEMENT_NODE ||
+          (!xmlStrEqual(verb->name, BAD_CAST "command") && !xmlStrEqual(verb->name, BAD_CAST "event")) ||
+          verb->children)
+        continue;
+      xmlNodePtr direct = _SdefNextElement(verb);
+      if (!direct || !xmlStrEqual(direct->name, BAD_CAST "direct-parameter") || direct->children)
+        continue;
+      xmlNodePtr next = _SdefNextElement(direct);
+      xmlUnlinkNode(direct);
+      xmlAddChild(verb, direct);
+      if (!xmlHasProp(direct, BAD_CAST "type")) {
+        while (next && xmlStrEqual(next->name, BAD_CAST "type")) {
+          xmlNodePtr type = next;
+          next = _SdefNextElement(type);
+          xmlUnlinkNode(type);
+          xmlAddChild(direct, type);
+        }
+      }
+      if (next && xmlStrEqual(next->name, BAD_CAST "result")) {
+        xmlUnlinkNode(next);
+        xmlAddChild(verb, next);
+      }
+      recovered++;
+    }
+  }
+  return recovered;
+}
+
 @interface SdefXMLPlaceholder : NSObject <SdefXMLObject> {
 @private
   NSString *sd_name;
@@ -243,6 +288,9 @@ Boolean _SdefElementIsCollection(NSString *element) {
         spx_log("#WARNING xinclude processing failed.");
       }
       
+      NSUInteger recovered = _SdefRecoverOrphanedParameters(xmlDocGetRootElement(document));
+      if (recovered)
+        spx_log("#WARNING Recovered %lu misplaced direct parameters.", (unsigned long)recovered);
       result = [self parseFragment:xmlDocGetRootElement(document) parent:nil base:baseURL];
       sd_version = SdefDocumentVersionFromParserVersion([sd_validator version]);
       if (document) xmlFreeDoc(document);
